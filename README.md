@@ -35,10 +35,17 @@ Proxies are usually the best and most reliable way to circumvent Twitch Ads. Eit
   - Quality is dropped to `360p` when ads are being played.
 - `vaft` - [ublock](https://github.com/pixeltris/TwitchAdSolutions/raw/master/vaft/vaft-ublock-origin.js) / [userscript](https://github.com/pixeltris/TwitchAdSolutions/raw/master/vaft/vaft.user.js) / [ublock (permalink)](https://raw.githubusercontent.com/pixeltris/TwitchAdSolutions/0b5ea5ed8959a6b4eb4c1ea406aaa56313c9c907/vaft/vaft-ublock-origin.js)
   - The same as `video-swap-new` but attempts to get a clean stream faster (may suffer from more freezing / playback issues).
+- `vaft (standalone extension)` - [chrome](https://github.com/rayan-adamczak/TwitchAdSolutions/releases/latest) / [code](https://github.com/rayan-adamczak/TwitchAdSolutions/tree/extension/mv3)
+  - The upstream `vaft` script packaged as a Manifest V3 extension. Needs neither uBlock Origin nor a userscript manager, which is the point on Chrome (see the note below).
+  - `extension/vaft.js` is a verbatim copy of `vaft/vaft.user.js`, so it stays easy to diff against upstream.
+  - Also answers `edge.ads.twitch.tv` with an empty VAST, which removes the client-side-inserted ads on VODs that the script itself does not cover.
+  - `pixeltris/TwitchAdSolutions` was archived on 2026-03-05, so this fork carries the packaging.
 
 **For the sake of security it's recommended to use a permalink when using uBlock Origin (as permalinks do not auto update).**
 
 `ublock` **and** `userscript` **scripts do auto update which could lead to having your data compromised if the main repository gets compromised.**
+
+**On Chrome the uBlock Origin method below no longer works.** uBlock Origin is Manifest V2 and is disabled there, and uBlock Origin Lite cannot inject these scriptlets. The instructions still apply to Firefox. On Chrome, use a userscript manager instead — Tampermonkey silently skips injection until its `Allow user scripts` toggle is enabled, which is easy to miss because its own banner points at Developer mode — or use the standalone extension listed above, which needs neither.
 
 ### [Applying a script (uBlock Origin)](https://github.com/pixeltris/TwitchAdSolutions#applying-a-script-ublock-origin)
 
