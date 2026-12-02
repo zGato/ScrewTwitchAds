@@ -35,6 +35,11 @@ Proxies are usually the best and most reliable way to circumvent Twitch Ads. Eit
   - Quality is dropped to `360p` when ads are being played.
 - `vaft` - [ublock](https://github.com/pixeltris/TwitchAdSolutions/raw/master/vaft/vaft-ublock-origin.js) / [userscript](https://github.com/pixeltris/TwitchAdSolutions/raw/master/vaft/vaft.user.js) / [ublock (permalink)](https://raw.githubusercontent.com/pixeltris/TwitchAdSolutions/0b5ea5ed8959a6b4eb4c1ea406aaa56313c9c907/vaft/vaft-ublock-origin.js)
   - The same as `video-swap-new` but attempts to get a clean stream faster (may suffer from more freezing / playback issues).
+- `Alt Player for Twitch` - [firefox](https://addons.mozilla.org/en-US/firefox/addon/alt-player-for-twitch/) / [code](https://github.com/TheStringerBell/twitch-alt-player)
+  - A fork of `Alternate Player for Twitch.tv` (by CoolCmd). Replaces the Twitch player for live streams and hides Twitch ads (ads embedded by the streamer are still shown).
+  - Fixes streams the original refuses with "This broadcast is encrypted" (Twitch's fMP4/CMAF format), adds HEVC/AV1 support and makes Drops progress count.
+  - Adds a followed live channels popup and split view (two streams at once with one shared chat).
+  - Firefox only.
 
 **For the sake of security it's recommended to use a permalink when using uBlock Origin (as permalinks do not auto update).**
 
